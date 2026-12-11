@@ -1,0 +1,34 @@
+extensions:
+  jaeger_storage:
+    backends:
+      memory_store:
+        memory:
+          max_traces: 100000
+    metric_backends:
+      metrics_store:
+        prometheus:
+          endpoint: http://prometheus:9090
+          normalize_calls: true
+          normalize_duration: true
+  jaeger_query:
+    storage:
+      traces: memory_store
+      metrics: metrics_store
+    ui:
+      config_file: /etc/jaeger/ui.json
+    http:
+      endpoint: 0.0.0.0:16686
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+exporters:
+  jaeger_storage_exporter:
+    trace_storage: memory_store
+service:
+  extensions: [jaeger_storage, jaeger_query]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [jaeger_storage_exporter]

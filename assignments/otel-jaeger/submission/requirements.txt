@@ -1,0 +1,7 @@
+fastapi==0.115.0
+setuptools==75.3.0
+uvicorn==0.30.6
+httpx==0.27.2
+opentelemetry-sdk==1.27.0
+opentelemetry-exporter-otlp-proto-grpc==1.27.0
+opentelemetry-instrumentation-fastapi==0.48b0
